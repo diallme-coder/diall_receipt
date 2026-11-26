@@ -1,22 +1,30 @@
 # diall_receipt
 
-A single-page web app for making professional client receipts.
-
-Fill in the form and the receipt updates as you type. Download it as a PDF or as an HTML page to send to your client.
+A single-page web app for making professional client receipts, printing them, and keeping every receipt to look up later.
 
 ## Features
 
-- Business details, logo and brand colour (saved in the browser for next time)
+- Business details, logo and brand colour
 - Client details, receipt number, date, payment method and reference
 - Line items with quantity and unit price
 - Discount and tax percentages, total, amount paid and balance due
 - "PAID" stamp when the balance is zero
 - Currency choice (USD, EUR, GBP, CAD, XOF, MAD, NGN, JPY)
-- PDF export in US Letter or A4, plus an HTML export you can print
-- "New receipt" clears the client and items and increments the receipt number, with undo
+- **Print** button, plus PDF (US Letter or A4) and HTML downloads
+- **Saved receipts** tab: every receipt you save, print or download is stored. Search by client, company, receipt number or item, filter by Paid / Balance due, then Open, Duplicate or Delete (with undo)
+- **Export backup / Import backup** of all saved receipts as a JSON file
+- "New receipt" saves the current one, then starts the next number
 
 ## Run it
 
-Open `index.html` in a browser. No build step. PDF export loads html2canvas and jsPDF from cdnjs.
+Open `index.html` in a browser, or host it on GitHub Pages. No build step. PDF export loads html2canvas and jsPDF from cdnjs.
 
-The Download buttons use the Claude artifact `downloads` capability, so they appear only when the page is opened as a Claude artifact. When `index.html` is opened directly, the form and live preview work but the Download buttons stay hidden.
+## Where receipts are stored
+
+- **Opened directly or on GitHub Pages:** in that browser's local storage. Receipts stay on that one browser and device, and clearing browser data deletes them, so use Export backup regularly.
+- **Opened as a Claude artifact:** in the artifact's database, under your own account, private to you.
+
+## Printing
+
+- In a normal browser, Print opens the browser's print dialog. Only the receipt is printed.
+- Inside the Claude viewer, printing directly is blocked, so Print saves a small HTML file that opens the print dialog when you open it.
